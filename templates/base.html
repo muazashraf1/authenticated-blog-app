@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<title>{% block title %}My Website{% endblock %}</title>
+</head>
+
+<body class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 min-h-screen">
+
+<!-- Navbar -->
+
+<nav class="bg-white shadow-md">
+<div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<h1 class="text-2xl font-bold text-indigo-600">
+My Website
+</h1>
+
+<div class="space-x-3">
+
+{% if user.is_authenticated %}
+
+<a href="{% url 'profile' %}" class="text-gray-700 hover:text-indigo-600 font-medium">
+Profile
+</a>
+
+<form method="POST" action="{% url 'logout' %}" class="inline">
+{% csrf_token %}
+<button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+Logout
+</button>
+</form>
+
+{% else %}
+
+<a href="{% url 'login' %}" class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600">
+Login
+</a>
+
+<a href="{% url 'register' %}" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+Register
+</a>
+
+{% endif %}
+
+</div>
+</div>
+</nav>
+
+<!-- Content -->
+
+<div class="flex justify-center items-center mt-12 px-4">
+
+<div class="bg-white shadow-xl rounded-2xl p-10 w-full max-w-xl">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</div>
+
+</body>
+</html>

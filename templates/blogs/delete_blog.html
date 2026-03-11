@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Blog{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg mt-10 mb-10">
+    <div class="text-center mb-8">
+        <div class="text-6xl mb-4">⚠️</div>
+        <h2 class="text-3xl font-bold text-red-600 mb-2">Delete Blog</h2>
+        <p class="text-gray-600">This action cannot be undone.</p>
+    </div>
+
+    <!-- Blog Info to Delete -->
+    <div class="mb-8 p-6 bg-red-50 border-2 border-red-200 rounded-lg">
+        {% if blog.image %}
+        <div class="mb-4">
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="w-full h-40 object-cover rounded-lg">
+        </div>
+        {% endif %}
+        
+        <h3 class="text-2xl font-semibold mb-2">{{ blog.title }}</h3>
+        <p class="text-gray-600 mb-1"><strong>Author:</strong> {{ blog.author.full_name }}</p>
+        <p class="text-gray-600 mb-1"><strong>Status:</strong> <span class="{% if blog.status == 'published' %}text-green-600{% else %}text-yellow-600{% endif %} font-semibold">{{ blog.get_status_display }}</span></p>
+        <p class="text-gray-600 mb-3"><strong>Created:</strong> {{ blog.created_at|date:"F j, Y @ g:i A" }}</p>
+        
+        <div class="bg-white p-3 rounded border border-gray-200 max-h-32 overflow-y-auto">
+            <p class="text-gray-700 text-sm">{{ blog.content|truncatewords:50 }}</p>
+        </div>
+    </div>
+
+    <!-- Confirmation Message -->
+    <div class="text-center mb-8">
+        <p class="text-lg font-semibold text-gray-800 mb-2">Are you absolutely sure?</p>
+        <p class="text-gray-600">Once deleted, this blog post cannot be recovered. Please type the title below to confirm deletion.</p>
+    </div>
+
+    <!-- Delete Form -->
+    <form method="POST" class="mb-8">
+        {% csrf_token %}
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Confirm by typing: <strong>{{ blog.title }}</strong></label>
+            <input type="text" placeholder="Type blog title to confirm..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-center space-x-4">
+            <button type="submit" class="bg-red-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-600 transition duration-200">
+                ❌ Yes, Delete Permanently
+            </button>
+            <a href="{% url 'blog_detail' blog.slug %}" class="bg-gray-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-600 transition duration-200">
+                ← Cancel
+            </a>
+        </div>
+    </form>
+
+    <!-- Info Box -->
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+        <p><strong>ℹ️ Note:</strong> If you accidentally delete a blog, contact us and we may be able to recover it within 30 days.</p>
+    </div>
+</div>
+
+{% endblock %}
